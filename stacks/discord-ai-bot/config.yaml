@@ -80,7 +80,7 @@ providers:
           requests: 60
           per_seconds: 60
     image_models:
-      - name: "google/gemini-3.1-flash-lite-image"
+      - name: "google/gemini-3.1-flash-image"
         size: "1024x1024"
         n: 1
         response_format: "b64_json"
