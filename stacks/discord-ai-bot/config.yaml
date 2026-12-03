@@ -89,6 +89,15 @@ providers:
           enabled: true
           requests: 5
           per_seconds: 60
+      - name: "google/gemini-2.5-flash-image"
+        size: "1024x1024"
+        n: 1
+        response_format: "b64_json"
+        supports_edits: false
+        rate_limit:
+          enabled: true
+          requests: 5
+          per_seconds: 60
 
   - id: provider_b
     base_url: "https://openrouter.ai/api/v1"
