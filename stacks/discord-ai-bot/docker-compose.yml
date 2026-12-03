@@ -1,0 +1,54 @@
+services:
+  searxng:
+    image: searxng/searxng:2024.11.27-796342694
+    container_name: discord_bot_searxng
+    restart: unless-stopped
+    networks:
+      - internal_net
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-default_unsecure_secret_change_me}
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: discord_ai_bot
+    restart: unless-stopped
+    depends_on:
+      searxng:
+        condition: service_started
+    networks:
+      - internal_net
+    env_file:
+      - .env
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./data:/app/data:rw
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+networks:
+  internal_net:
+    driver: bridge

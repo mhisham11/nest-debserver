@@ -1,0 +1,107 @@
+bot_name: "Atlas"
+timezone: "Asia/Dubai"
+reply_to_bot_counts_as_mention: true
+reply_to_trigger_message: true
+dm_enabled: true
+context_messages: 50
+max_images_per_message: 1
+max_image_size_mb: 8.0
+max_text_attachment_kb: 32
+max_text_attachment_chars: 4000
+memory_max_chars: 2000
+admin_whitelist_user_ids: []
+circuit_breaker_failures: 3
+circuit_breaker_cooldown_s: 120.0
+searxng_url: "http://searxng:8080"
+
+chime_in:
+  chance: 0.05
+  cooldown_seconds: 1
+  min_messages_since_bot: 5
+  min_message_length: 15
+
+functions:
+  search:
+    enabled: true
+    results: 5
+    fetch_pages: 2
+    fetch_timeout_s: 6.0
+    max_page_chars: 4000
+  save:
+    enabled: true
+    max_length: 500
+    llm_confirmation: false
+  image:
+    enabled: true
+    show_refined_prompt: true
+    prompt_display_style: "spoiler" # "spoiler" or "quote"
+    fallback_on_moderation: false
+    enable_edits: true
+  memory:
+    enabled: true
+  forget:
+    enabled: true
+  help:
+    enabled: true
+
+user_rate_limits:
+  chat:
+    enabled: false
+    requests: 20
+    per_seconds: 60
+  image:
+    enabled: true
+    requests: 1
+    per_seconds: 60
+
+providers:
+  - id: provider_a #hackclub ai
+    base_url: "https://ai.hackclub.com/proxy/v1"
+    api_key_env: "PROVIDER_A_KEY"
+    timeout_s: 30.0
+    chat_models:
+      - name: "anthropic/claude-haiku-5.5"
+        vision: true
+        context_window: 128000
+        temperature: 0.7
+        max_tokens: 2048
+        top_p: 1.0
+        rate_limit:
+          enabled: true
+          requests: 30
+          per_seconds: 60
+      - name: "~deepseek/deepseek-flash-latest"
+        vision: true
+        context_window: 128000
+        temperature: 0.7
+        max_tokens: 4096
+        rate_limit:
+          enabled: true
+          requests: 60
+          per_seconds: 60
+    image_models:
+      - name: "google/gemini-3.1-flash-lite-image"
+        size: "1024x1024"
+        n: 1
+        response_format: "b64_json"
+        supports_edits: false
+        rate_limit:
+          enabled: true
+          requests: 5
+          per_seconds: 60
+
+  - id: provider_b
+    base_url: "https://openrouter.ai/api/v1"
+    api_key_env: "PROVIDER_B_KEY"
+    timeout_s: 45.0
+    chat_models:
+      - name: "openrouter/free"
+        vision: true
+        context_window: 128000
+        temperature: 0.7
+        max_tokens: 2048
+        rate_limit:
+          enabled: true
+          requests: 30
+          per_seconds: 60
+    image_models: []
